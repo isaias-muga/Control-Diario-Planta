@@ -19,7 +19,10 @@ function hoyEnPlanta(): string {
 
 async function abrirRecepciones(page: Page): Promise<void> {
   await page.getByRole('link', { name: 'Recepciones', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Recepciones', exact: true })).toBeVisible();
+  // The page title (h2): a proveedor's page has a "Recepciones" section heading (h3) too, so waiting for any
+  // heading with that name could return while still on the proveedor's page and type into its filters.
+  await expect(page).toHaveURL(/\/recepciones(\?|$)/);
+  await expect(page.getByRole('heading', { name: 'Recepciones', exact: true, level: 2 })).toBeVisible();
 }
 
 /** Opens "+ Registrar recepción" on the Recepciones page and chooses the proveedor in the flow. */
