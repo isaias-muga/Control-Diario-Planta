@@ -56,6 +56,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/recepciones/recepciones').then((m) => m.Recepciones),
     canActivate: [oficina],
   },
+  // Insumos: the catalog for now; the stock page will be /insumos itself
+  { path: 'insumos', pathMatch: 'full', redirectTo: 'insumos/catalogo' },
+  {
+    path: 'insumos/catalogo',
+    loadComponent: () =>
+      import('./pages/insumos-catalogo/insumos-catalogo').then((m) => m.InsumosCatalogo),
+    canActivate: [oficina], // everyone who reads; only the Admin changes it (buttons hidden, the API refuses anyway)
+  },
   {
     path: 'configuracion',
     loadComponent: () =>

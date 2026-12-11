@@ -1,0 +1,136 @@
+:host {
+  display: block;
+}
+
+.page-header {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.tarjeta {
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Always-visible scrollbar for narrow screens (a styled WebKit/Chromium scrollbar does not auto-hide). */
+.table-wrapper::-webkit-scrollbar {
+  height: 12px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: var(--mat-sys-surface-container-high);
+  border-radius: 6px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--mat-sys-outline);
+  border-radius: 6px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .table-wrapper {
+    scrollbar-width: auto;
+    scrollbar-color: var(--mat-sys-outline) var(--mat-sys-surface-container-high);
+  }
+}
+
+/* Fixed layout with percentage widths; three short columns fit a phone, so the table only scrolls below 340px */
+.tabla {
+  --tabla-padding-borde: 16px;
+  --tabla-padding-celda: 8px;
+  --tabla-padding-vertical: 8px;
+  table-layout: fixed;
+  width: 100%;
+  min-width: 340px;
+}
+
+th.mat-mdc-header-cell,
+td.mat-mdc-cell {
+  box-sizing: border-box;
+  padding: var(--tabla-padding-vertical) var(--tabla-padding-celda);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+th.mat-mdc-header-cell:first-of-type,
+td.mat-mdc-cell:first-of-type {
+  padding-left: var(--tabla-padding-borde);
+}
+
+th.mat-mdc-header-cell:last-of-type,
+td.mat-mdc-cell:last-of-type {
+  padding-right: var(--tabla-padding-borde);
+}
+
+/* The name takes the rest */
+.mat-column-unidad { width: 30%; }
+.mat-column-acciones { width: 72px; }
+
+/* The row menu: one icon button, centered */
+th.acciones,
+td.acciones {
+  text-align: center;
+}
+
+td.acciones .menu-fila {
+  --mdc-icon-button-state-layer-size: 40px;
+  --mat-icon-button-state-layer-size: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+}
+
+.item-peligro {
+  color: var(--mat-sys-error);
+}
+
+/* An inactive insumo is not offered for new purchases; it stays here with its stock and history */
+td.inactivo {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* The name is truncated, never the mark next to it */
+.celda-nombre {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.celda-nombre .nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marca-inactivo {
+  flex-shrink: 0;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mat-sys-on-surface-variant);
+  background: var(--mat-sys-surface-container-high);
+}
+
+.vacio {
+  text-align: left;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.mostrar-inactivos {
+  display: block;
+  margin-top: 8px;
+}
+
+@media (max-width: 599px) {
+  .page-header button {
+    width: 100%;
+  }
+}

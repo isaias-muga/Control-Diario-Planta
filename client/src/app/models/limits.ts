@@ -2,6 +2,7 @@
 // these exist only to give the user immediate feedback.
 
 export const NOMBRE_MAX_LENGTH = 200; // Proveedor.NombreMaxLength
+export const INSUMO_NOMBRE_MAX_LENGTH = 200; // Insumo.NombreMaxLength
 export const OBSERVACIONES_MAX_LENGTH = 500; // RecepcionLeche.ObservacionesMaxLength
 // Plausible ranges (typing errors, not the quality limits below).
 export const LITROS_MIN = 0.001; // ParametrosCalidad.LitrosMin

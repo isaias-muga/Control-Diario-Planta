@@ -1,0 +1,80 @@
+<div class="page-header">
+  <h2>Catálogo de insumos</h2>
+  @if (auth.esAdmin()) {
+    <button mat-flat-button type="button" (click)="nuevo()">Nuevo insumo</button>
+  }
+</div>
+
+@if (loading()) {
+  <div class="state-message">
+    <mat-spinner diameter="32" />
+    <span>Cargando...</span>
+  </div>
+} @else if (error()) {
+  <p class="form-error" role="alert">{{ error() }}</p>
+  <button mat-stroked-button type="button" (click)="cargar()">Reintentar</button>
+} @else {
+  <mat-card class="tarjeta">
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="visibles()" class="tabla" aria-label="Catálogo de insumos">
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef aria-label="Nombre">Nombre</th>
+          <td mat-cell *matCellDef="let i" [matTooltip]="i.nombre" [class.inactivo]="!i.activo">
+            <span class="celda-nombre">
+              <span class="nombre">{{ i.nombre }}</span>
+              @if (!i.activo) {
+                <span class="marca-inactivo">Inactivo</span>
+              }
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="unidad">
+          <th mat-header-cell *matHeaderCellDef aria-label="Unidad">Unidad</th>
+          <td mat-cell *matCellDef="let i" [class.inactivo]="!i.activo">{{ unidad(i.unidad) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell class="acciones" *matHeaderCellDef matTooltip="Acciones" aria-label="Acciones">Acc.</th>
+          <td mat-cell class="acciones" *matCellDef="let i">
+            <button
+              mat-icon-button
+              type="button"
+              class="menu-fila"
+              [matMenuTriggerFor]="menu"
+              [attr.aria-label]="'Acciones de ' + i.nombre"
+              matTooltip="Acciones"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
+              </svg>
+            </button>
+            <mat-menu #menu="matMenu">
+              @if (auth.esAdmin()) {
+                <button mat-menu-item type="button" (click)="corregirNombre(i)">Corregir nombre</button>
+              }
+              <button mat-menu-item type="button" (click)="verHistorial(i)">Historial</button>
+              @if (auth.esAdmin()) {
+                @if (i.activo) {
+                  <button mat-menu-item type="button" class="item-peligro" (click)="cambiarEstado(i)">Desactivar</button>
+                } @else {
+                  <button mat-menu-item type="button" (click)="cambiarEstado(i)">Reactivar</button>
+                }
+              }
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell vacio" [attr.colspan]="columnas.length">No hay insumos cargados.</td>
+        </tr>
+      </table>
+    </div>
+  </mat-card>
+
+  @if (hayInactivos()) {
+    <mat-checkbox class="mostrar-inactivos" [checked]="mostrarInactivos()" (change)="mostrarInactivos.set($event.checked)">
+      Mostrar inactivos
+    </mat-checkbox>
+  }
+}
