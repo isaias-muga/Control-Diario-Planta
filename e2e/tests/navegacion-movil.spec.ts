@@ -15,9 +15,9 @@ test.beforeEach(async ({ page }) => {
   await loginYEsperarInicio(page);
 });
 
-test('movil: the three tabs fit the screen and the gear opens Configuración', async ({ page }) => {
+test('movil: the tabs fit the screen and the gear opens Configuración', async ({ page }) => {
   const ventana = page.viewportSize()!.width;
-  for (const nombre of ['Resumen', 'Recepciones', 'Proveedores']) {
+  for (const nombre of ['Resumen', 'Recepciones', 'Proveedores', 'Insumos']) {
     const caja = await page.getByRole('link', { name: nombre, exact: true }).boundingBox();
     expect(caja).not.toBeNull();
     expect(caja!.x).toBeGreaterThanOrEqual(0);
