@@ -14,8 +14,8 @@ Closes #
 
 ## Self-review
 
-<!-- What the independent review found and how each finding was fixed (or why it was rejected). Exploratory checks: what was checked, what was found, what was fixed or proposed as a new issue. -->
+<!-- What was checked and found, and how it was fixed. Exploratory checks (when Docker was available): what was checked, what was found, what was fixed or proposed as a new issue. -->
 
 ## Notes
 
-<!-- Risks, follow-ups, and things to check while reviewing. Process: lead time (issue opened to PR ready); what the independent review, the E2E tests and the exploratory checks caught; review rounds. -->
+<!-- Risks, follow-ups, and things to check while reviewing. -->
