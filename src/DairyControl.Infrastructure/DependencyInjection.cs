@@ -31,6 +31,8 @@ public static class DependencyInjection
         services.AddScoped<IHistorialQueries, HistorialQueries>();
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IOperarioRepository, OperarioRepository>();
+        services.AddScoped<IInsumoRepository, InsumoRepository>();
+        services.AddScoped<IInsumoQueries, InsumoQueries>();
         services.AddSingleton<IHasherDePassword, PasswordHasherPbkdf2>();
         services.AddSingleton<IHasherDePin, PinHasherHmac>();
         return services;

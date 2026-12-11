@@ -69,8 +69,11 @@
     display: none;
   }
 
+  /* Four tabs fit at 390px with a smaller side padding (12px each one does not) */
   .nav-link {
     flex: 1 0 auto;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 }
 

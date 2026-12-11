@@ -37,11 +37,11 @@ describe('App', () => {
     expect(el.querySelector('mat-toolbar')?.textContent).toContain('Control Diario Fábrica');
   });
 
-  it.each<Rol>(['Admin', 'Oficina', 'Consulta'])('shows the three section tabs, the settings button and logout to %s', async (rol) => {
+  it.each<Rol>(['Admin', 'Oficina', 'Consulta'])('shows the four section tabs, the settings button and logout to %s', async (rol) => {
     const el = await abrir(rol);
 
     const enlaces = Array.from(el.querySelectorAll('nav a')).map((a) => a.textContent?.trim());
-    expect(enlaces).toEqual(['Resumen', 'Recepciones', 'Proveedores']);
+    expect(enlaces).toEqual(['Resumen', 'Recepciones', 'Proveedores', 'Insumos']);
     expect(el.querySelector('button[aria-label="Ajustes"]')).not.toBeNull();
     expect(el.querySelector('button[aria-label="Ajustes"]')?.closest('nav')).toBeNull();
     expect(Array.from(el.querySelectorAll('button')).map((b) => b.textContent?.trim())).toContain('Cerrar sesión');

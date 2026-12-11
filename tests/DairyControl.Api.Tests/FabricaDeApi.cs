@@ -46,6 +46,8 @@ namespace DairyControl.Api.Tests
         public Mock<IConfiguracionCalidadRepository> Configuracion { get; } = new();
         public Mock<IHistorialQueries> Historial { get; } = new();
         public Mock<IProveedorQueries> ProveedorQueries { get; } = new();
+        public Mock<IInsumoRepository> Insumos { get; } = new();
+        public Mock<IInsumoQueries> InsumoQueries { get; } = new();
 
         public FabricaDeApi()
         {
@@ -53,6 +55,7 @@ namespace DairyControl.Api.Tests
             Usuarios.Setup(u => u.GetAllAsync()).ReturnsAsync([]);
             Operarios.Setup(o => o.GetAllAsync()).ReturnsAsync([]);
             Proveedores.Setup(p => p.GetAllAsync()).ReturnsAsync([]);
+            InsumoQueries.Setup(q => q.GetAllAsync()).ReturnsAsync([]);
             // The plant has three silos, as a new database does
             Configuracion.Setup(c => c.GetAsync()).ReturnsAsync(
                 new ConfiguracionLeida(ConfiguracionCalidad.Crear(Domain.ValueObjects.LimitesCalidad.Predeterminados, new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc)), [1]));
@@ -68,6 +71,8 @@ namespace DairyControl.Api.Tests
                 Reemplazar(servicios, Proveedores.Object);
                 Reemplazar(servicios, Recepciones.Object);
                 Reemplazar(servicios, ProveedorQueries.Object);
+                Reemplazar(servicios, Insumos.Object);
+                Reemplazar(servicios, InsumoQueries.Object);
                 Reemplazar(servicios, new Mock<IRecepcionQueries>().Object);
                 Reemplazar(servicios, Historial.Object);
                 Reemplazar(servicios, Configuracion.Object);

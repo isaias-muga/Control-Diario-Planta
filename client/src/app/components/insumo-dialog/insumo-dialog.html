@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>Nuevo insumo</h2>
+
+<form [formGroup]="form" (ngSubmit)="crear()" novalidate>
+  <mat-dialog-content>
+    <div class="content">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre</mat-label>
+        <input matInput id="nombre" type="text" formControlName="nombre" autocomplete="off" [maxlength]="nombreMax" />
+        @if (nombreError(); as mensaje) {
+          <mat-error>{{ mensaje }}</mat-error>
+        } @else if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+          <mat-error>Ingresá un nombre (máximo {{ nombreMax }} caracteres).</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Unidad</mat-label>
+        <mat-select id="unidad" formControlName="unidad">
+          @for (u of unidades; track u.valor) {
+            <mat-option [value]="u.valor">{{ u.etiqueta }}</mat-option>
+          }
+        </mat-select>
+        @if (form.controls.unidad.touched && form.controls.unidad.invalid) {
+          <mat-error>Elegí la unidad.</mat-error>
+        } @else {
+          <mat-hint>No se puede cambiar después.</mat-hint>
+        }
+      </mat-form-field>
+
+      @if (saveError()) {
+        <p class="form-error" role="alert">{{ saveError() }}</p>
+      }
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">
+      {{ saving() ? 'Guardando...' : 'Crear' }}
+    </button>
+  </mat-dialog-actions>
+</form>

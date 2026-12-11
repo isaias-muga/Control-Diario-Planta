@@ -181,7 +181,7 @@ jobs:
         run: >
           docker run --rm --init --ipc=host --network cdf_default
           -v "$PWD:/work" -w /work/e2e -e CI=true -e E2E_BASE_URL=http://client:8080 -e E2E_API_LATENCY_MS=400
-          "$PLAYWRIGHT_IMAGE" npx playwright test carga-rapida roles correcciones cuentas-protegidas dialogos
+          "$PLAYWRIGHT_IMAGE" npx playwright test carga-rapida roles correcciones cuentas-protegidas dialogos insumos
 
       - name: Upload Playwright report
         if: failure()
