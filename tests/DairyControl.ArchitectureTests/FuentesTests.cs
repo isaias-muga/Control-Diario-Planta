@@ -109,9 +109,9 @@ namespace DairyControl.ArchitectureTests
         }
 
         [Fact]
-        public void DemoReset_KeepsTheHistoryOfUsuariosAndOperarios()
+        public void DemoReset_KeepsTheHistoryOfUsuariosOperariosAndInsumos()
         {
-            // Arrange / Act: usuarios and operarios are never deleted, so the history that describes them must survive the reset
+            // Arrange / Act: usuarios, operarios and insumos are not touched by the reset, so the history that describes them must survive it
             var fuente = File.ReadAllText(Path.Combine(Proyecto.Raiz, "src", "DairyControl.Infrastructure", "Persistence", "DemoDataSeeder.cs"));
             var historial = fuente.IndexOf("_context.HistorialCambios", StringComparison.Ordinal);
             var borrado = fuente.IndexOf("ExecuteDeleteAsync", historial, StringComparison.Ordinal);
@@ -122,6 +122,7 @@ namespace DairyControl.ArchitectureTests
             Assert.Contains("EntidadProveedor", filtro);
             Assert.DoesNotContain("EntidadUsuario", filtro);
             Assert.DoesNotContain("EntidadOperario", filtro);
+            Assert.DoesNotContain("EntidadInsumo", filtro);
         }
 
         [Fact]

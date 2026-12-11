@@ -58,6 +58,14 @@ namespace DairyControl.Api.Tests
             ("POST", $"/api/Operarios/{UnId}/reactivar", [RolUsuario.Admin]),
             ("GET", $"/api/Operarios/{UnId}/historial", [RolUsuario.Admin]),
             ("PUT", $"/api/Operarios/{UnId}/pin", [RolUsuario.Admin]),
+            // The catalog of insumos: everyone who reads sees it and its history; only the Admin changes it. Never the reception phone.
+            ("GET", "/api/Insumos", [RolUsuario.Admin, RolUsuario.Oficina, RolUsuario.Consulta]),
+            ("GET", $"/api/Insumos/{UnId}", [RolUsuario.Admin, RolUsuario.Oficina, RolUsuario.Consulta]),
+            ("POST", "/api/Insumos", [RolUsuario.Admin]),
+            ("PUT", $"/api/Insumos/{UnId}", [RolUsuario.Admin]),
+            ("POST", $"/api/Insumos/{UnId}/desactivar", [RolUsuario.Admin]),
+            ("POST", $"/api/Insumos/{UnId}/reactivar", [RolUsuario.Admin]),
+            ("GET", $"/api/Insumos/{UnId}/historial", [RolUsuario.Admin, RolUsuario.Oficina, RolUsuario.Consulta]),
             ("POST", "/api/Auth/renovar", [RolUsuario.Admin, RolUsuario.Oficina, RolUsuario.Recepcion, RolUsuario.Consulta]),
             ("POST", "/api/Auth/cambiar-password", [RolUsuario.Admin, RolUsuario.Oficina, RolUsuario.Recepcion, RolUsuario.Consulta]),
         ];

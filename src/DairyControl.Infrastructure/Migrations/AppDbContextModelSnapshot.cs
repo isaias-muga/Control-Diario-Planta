@@ -102,6 +102,42 @@ namespace DairyControl.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DairyControl.Domain.Entities.Insumo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("CreadoPorUsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Unidad")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreadoPorUsuarioId");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("Insumos", (string)null);
+                });
+
             modelBuilder.Entity("DairyControl.Domain.Entities.Operario", b =>
                 {
                     b.Property<Guid>("Id")
@@ -333,6 +369,15 @@ namespace DairyControl.Infrastructure.Migrations
                         });
 
                     b.Navigation("Limites")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("DairyControl.Domain.Entities.Insumo", b =>
+                {
+                    b.HasOne("DairyControl.Domain.Entities.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("CreadoPorUsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 

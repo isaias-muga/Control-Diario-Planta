@@ -22,6 +22,7 @@ namespace DairyControl.Infrastructure.Persistence.Queries
                 CambioRegistrado.EntidadProveedor => await _context.Proveedores.AsNoTracking().AnyAsync(p => p.Id == id),
                 CambioRegistrado.EntidadUsuario => await _context.Usuarios.AsNoTracking().AnyAsync(u => u.Id == id),
                 CambioRegistrado.EntidadOperario => await _context.Operarios.AsNoTracking().AnyAsync(o => o.Id == id),
+                CambioRegistrado.EntidadInsumo => await _context.Insumos.AsNoTracking().AnyAsync(i => i.Id == id),
                 _ => false
             };
             if (!existe)

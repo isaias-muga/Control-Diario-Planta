@@ -45,10 +45,11 @@ namespace DairyControl.Domain.Tests
         [Theory]
         [InlineData(CambioRegistrado.EntidadUsuario)]
         [InlineData(CambioRegistrado.EntidadOperario)]
-        public void Crear_UsuarioOrOperario_IsAccepted(string entidad)
+        [InlineData(CambioRegistrado.EntidadInsumo)]
+        public void Crear_UsuarioOperarioOrInsumo_IsAccepted(string entidad)
         {
             // Arrange & Act
-            var cambio = Crear(entidad: entidad, campo: CambioRegistrado.Campos.Rol);
+            var cambio = Crear(entidad: entidad, campo: CambioRegistrado.Campos.Activo);
 
             // Assert
             Assert.Equal(entidad, cambio.Entidad);
